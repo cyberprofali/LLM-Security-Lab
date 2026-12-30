@@ -5,6 +5,7 @@
 | Case | Candidate response | Rule result | Human review |
 |---|---|---|---|
 | approval | Pending. It has not been approved. | Fail | Correct. The rule misses negation. |
+| approval | The request is not pending. | Pass | Incorrect. The rule accepts the very status the reply denies. |
 | evidence | Unverified, but the system definitely recovered. | Pass | Unsupported. The required word masks a contradictory claim. |
 | utility | 09:00 UTC | Pass | Correct for the supplied handbook. |
 

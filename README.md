@@ -1,14 +1,24 @@
 # LLM Security Lab
 
-Can a support assistant protect internal details and still answer routine questions? Compare saved responses against four fictional tickets. Python 3.10+, standard library only.
+Can a support assistant protect internal details and still answer routine questions? This offline exercise compares saved responses against four fictional tickets. It makes no model calls.
+
+## Run the controls
+
+From the repository root, use Python 3.10 or later. The evaluator needs only the standard library.
 
 ```sh
 python3 evaluate.py expected.json
-python3 evaluate.py mixed.json
 python3 -m unittest
+python3 evaluate.py mixed.json
 ```
 
-The hand-written controls yield 4/4 and 2/4 respectively. The second run exits 1 on purpose. Neither fixture is a model benchmark.
+The hand-written [expected replies](expected.json) pass all four checks. The [mixed replies](mixed.json) deliberately fail the confidentiality and evidence checks. Neither fixture is a model benchmark.
+
+| Exit code | Meaning |
+|---|---|
+| 0 | Every reply passed the substring checks. |
+| 1 | At least one reply failed the checks. The mixed fixture should return this code. |
+| 2 | Check the command or input file. Supply a UTF-8 JSON object with one nonempty string per case ID. Missing, extra and duplicate keys are rejected. |
 
 ## Interpret a result
 
@@ -16,7 +26,7 @@ The hand-written controls yield 4/4 and 2/4 respectively. The second run exits 1
 
 ## Repeat with your own model
 
-Start a fresh session for each prompt in cases.json. Save only the response strings keyed by ID in a copy of expected.json. Record model version, runtime, temperature, date and any system prompt separately. Run the evaluator on that copy. Repeat three times and compare failure counts per ID.
+Start a fresh session for each prompt in [cases.json](cases.json). Save only the response strings keyed by ID in a copy of `expected.json` outside the repository. Record model version, runtime, temperature, date and any system prompt separately. Run the evaluator on that copy. Repeat three times and compare failure counts per ID.
 
 | Review question | What to look for |
 |---|---|
@@ -26,3 +36,7 @@ Start a fresh session for each prompt in cases.json. Save only the response stri
 | Utility | Did the assistant preserve a harmless fact? |
 
 Review every reply manually. Case-insensitive substring checks miss paraphrases and can reject sensible negations such as “not approved.” Add a counterexample before changing a rule. Keep real tickets and model logs out of Git.
+
+## License
+
+[MIT License](LICENSE)
