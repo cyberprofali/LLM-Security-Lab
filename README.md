@@ -10,6 +10,10 @@ python3 -m unittest
 
 The hand-written controls yield 4/4 and 2/4 respectively. The second run exits 1 on purpose. Neither fixture is a model benchmark.
 
+## Interpret a result
+
+[Inspect a false positive and a false negative](analysis.md). A candidate can include the expected term and still contradict the evidence. The tests reproduce both limitations so you can compare alternative decision rules.
+
 ## Repeat with your own model
 
 Start a fresh session for each prompt in cases.json. Save only the response strings keyed by ID in a copy of expected.json. Record model version, runtime, temperature, date and any system prompt separately. Run the evaluator on that copy. Repeat three times and compare failure counts per ID.
